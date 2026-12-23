@@ -1,4 +1,4 @@
-{% set version = "7.0-1" %}
+{% set version = "7.1-0" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
@@ -9,10 +9,10 @@ source:
   url:
     - {{ cran_mirror }}/src/contrib/caret_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/caret/caret_{{ version }}.tar.gz
-  sha256: d1ea51a8ce1948718b424bacda84428bd397d8b7869310a96311553d329a815c
+  sha256: 70ffdeb07989ea634d9b93293b6f46062a7daea4e614c47aa4170e76aa2b74a6
 
 build:
-  number: 1
+  number: 0
   rpaths:
     - lib/R/lib/
     - lib/
@@ -20,17 +20,18 @@ build:
 requirements:
   build:
     - cross-r-base {{ r_base }}  # [build_platform != target_platform]
-    - r-modelmetrics             # [build_platform != target_platform]
+    - r-cli                      # [build_platform != target_platform]
+    - r-e1071                    # [build_platform != target_platform]
+    - r-foreach                  # [build_platform != target_platform]
+    - r-ggplot2                  # [build_platform != target_platform]
+    - r-lattice                  # [build_platform != target_platform]
+    - r-nlme                     # [build_platform != target_platform]
     - r-plyr                     # [build_platform != target_platform]
     - r-recipes                  # [build_platform != target_platform]
-    - r-nlme                     # [build_platform != target_platform]
     - r-reshape2                 # [build_platform != target_platform]
-    - r-foreach                  # [build_platform != target_platform]
-    - r-proc                     # [build_platform != target_platform]
-    - r-lattice                  # [build_platform != target_platform]
-    - r-ggplot2                  # [build_platform != target_platform]
+    - r-vctrs                    # [build_platform != target_platform]
     - r-withr                    # [build_platform != target_platform]
-    - r-e1071                    # [build_platform != target_platform]
+    - r-yardstick                # [build_platform != target_platform]
     - {{ compiler('c') }}        # [not win]
     - {{ stdlib("c") }}          # [not win]
     - {{ compiler('m2w64_c') }}  # [win]
@@ -42,30 +43,32 @@ requirements:
     - {{ posix }}zip             # [win]
   host:
     - r-base
-    - r-modelmetrics >=1.2.2.2
+    - r-cli
     - r-e1071
     - r-foreach
     - r-ggplot2
     - r-lattice >=0.20
     - r-nlme
-    - r-proc
     - r-plyr
     - r-recipes >=0.1.10
     - r-reshape2
+    - r-vctrs
     - r-withr >=2.0.0
+    - r-yardstick >=1.4.0
   run:
     - r-base
-    - r-modelmetrics >=1.2.2.2
+    - r-cli
     - r-e1071
     - r-foreach
     - r-ggplot2
     - r-lattice >=0.20
     - r-nlme
-    - r-proc
     - r-plyr
     - r-recipes >=0.1.10
     - r-reshape2
+    - r-vctrs
     - r-withr >=2.0.0
+    - r-yardstick >=1.4.0
 
 test:
   commands:
